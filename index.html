@@ -31,8 +31,8 @@
         <a class="menu-contact" href="#contact">Обсудить задачу</a>
       </nav>
       <div class="menu-socials">
-        <a role="link" aria-disabled="true">Telegram ↗</a>
-        <a role="link" aria-disabled="true">Авито ↗</a>
+        <button type="button" class="placeholder-link" aria-disabled="true">Telegram ↗</button>
+        <button type="button" class="placeholder-link" aria-disabled="true">Авито ↗</button>
       </div>
     </div>
   </header>
@@ -45,7 +45,7 @@
     </section>
     <div class="ticker" data-component="ticker">
       <div class="ticker-track">
-        <span>Без готовой модели　 /　 Под ваши размеры　 /　 По вашему образцу　 /　 Полный цикл　 /　 Прямое общение</span>
+        <div class="ticker-group"><span>Без готовой модели　 /　 Под ваши размеры　 /　 По вашему образцу　 /　 Полный цикл　 /　 Прямое общение　 |　 </span></div>
       </div>
     </div>
     <section class="showcase" aria-label="Что можно заказать" aria-roledescription="слайдер" data-component="slider">
@@ -73,11 +73,11 @@
     <section class="section wrap" id="services" aria-labelledby="services-title">
       <h2 id="services-title">Что я предлагаю</h2>
       <div class="service-grid" data-component="services">
-        <article class="service service-engineering"><h3><button type="button" data-service aria-controls="engineering" aria-expanded="false"><span>Инженерная<br>3D-печать</span></button></h3><div id="engineering" class="service-details" hidden><p class="service-expanded-title" aria-hidden="true">Инженерная<br>3D-печать</p><div class="service-info"><p>Изготавливаю корпуса, крышки, держатели, переходники и другие функциональные детали.</p><div class="service-specs"><p><span>Материалы</span>PETG | PETG-CF | TPU 95A</p><p><span>Принтер</span>Elegoo Centauri<br>Carbon 2 Combo</p></div><p class="service-note">Не беру в работу несущие и крупногабаритные детали, изделия с особыми требованиями к износостойкости и температуре эксплуатации.</p></div><picture class="service-art"><source media="(min-width: 1024px)" srcset="assets/service-engineering-wide.png"><img src="assets/service-engineering.png" alt=""></picture></div></article>
-        <article class="service service-creative"><h3><button type="button" data-service aria-controls="creative" aria-expanded="false"><span>Творческая<br>3D-печать</span></button></h3><div id="creative" class="service-details" hidden><p class="service-expanded-title" aria-hidden="true">Творческая<br>3D-печать</p><div class="service-info"><p>Печатаю фигурки, именные подарки и другие предметы для интерьера.</p><div class="service-specs"><p><span>Материалы</span>PETG | PLA</p><p><span>Принтер</span>Elegoo Centauri<br>Carbon 2 Combo</p></div><p class="service-note">Возможность изготовления тонких и мелких элементов оцениваю отдельно. Размер и детализацию согласовываем перед печатью.</p></div><picture class="service-art"><source media="(min-width: 1024px)" srcset="assets/service-creative-wide.png"><img src="assets/service-creative.png" alt=""></picture></div></article>
-        <article class="service service-finishing"><h3><button type="button" data-service aria-controls="finishing" aria-expanded="false"><span>Постобработка</span></button></h3><div id="finishing" class="service-details" hidden><p class="service-expanded-title" aria-hidden="true">Постобработка</p><div class="service-info"><p>Удаляю поддержки, зачищаю, шлифую и склеиваю напечатанные детали.</p><p>Инструменты — водостойкая шлифовальная бумага и маломощный ручной гравер.</p><p class="service-note">Способ обработки подбираю под материал и форму изделия. Окрашивание в услугу не входит.</p></div><picture class="service-art"><source media="(min-width: 1024px)" srcset="assets/service-finishing-wide.png"><img src="assets/service-finishing.png" alt=""></picture></div></article>
-        <article class="service service-modeling"><h3><button type="button" data-service aria-controls="modeling" aria-expanded="false"><span>3D-моделирование</span></button></h3><div id="modeling" class="service-details" hidden><p class="service-expanded-title" aria-hidden="true">3D-моделирование</p><div class="service-info"><p>Создаю технические 3D-модели и дорабатываю готовую геометрию.</p><p>Программы — SolidWorks, Autodesk Fusion, Blender.</p><p class="service-note">Тестовые печати для проверки посадок и соединений входят в стоимость моделирования. Срок зависит от сложности модели.</p></div><picture class="service-art"><source media="(min-width: 1024px)" srcset="assets/service-modeling-wide.png"><img src="assets/service-modeling.png" alt=""></picture></div></article>
-        <article class="service service-scanning"><h3><button type="button" data-service aria-controls="scanning" aria-expanded="false"><span>3D-сканирование</span></button></h3><div id="scanning" class="service-details" hidden><p class="service-expanded-title" aria-hidden="true">3D-сканирование</p><div class="service-info"><p>Планирую добавить оцифровку физических объектов, чтобы получать цифровую модель их поверхности.</p><p class="service-note">Возможность сканирования зависит от размера, формы и поверхности предмета. Оборудование и точность укажу после запуска услуги.</p></div><picture class="service-art"><source media="(min-width: 1024px)" srcset="assets/service-scanning-wide.png"><img src="assets/service-scanning.png" alt=""></picture></div></article>
+        <article class="service service-engineering"><h3><button type="button" data-service aria-controls="engineering" aria-expanded="false"><span>Инженерная<br>3D-печать</span></button></h3><div id="engineering" class="service-details" hidden><div class="service-info"><p>Изготавливаю корпуса, крышки, держатели, переходники и другие функциональные детали.</p><div class="service-specs"><p><span>Материалы</span>PETG | PETG-CF | TPU 95A</p><p><span>Принтер</span>Elegoo Centauri<br>Carbon 2 Combo</p></div><p class="service-note">Не беру в работу несущие и крупногабаритные детали, изделия с особыми требованиями к износостойкости и температуре эксплуатации.</p></div><picture class="service-art"><source media="(min-width: 1024px)" srcset="assets/service-engineering-wide.png"><img src="assets/service-engineering.png" alt=""></picture></div></article>
+        <article class="service service-creative"><h3><button type="button" data-service aria-controls="creative" aria-expanded="false"><span>Творческая<br>3D-печать</span></button></h3><div id="creative" class="service-details" hidden><div class="service-info"><p>Печатаю фигурки, именные подарки и другие предметы для интерьера.</p><div class="service-specs"><p><span>Материалы</span>PETG | PLA</p><p><span>Принтер</span>Elegoo Centauri<br>Carbon 2 Combo</p></div><p class="service-note">Возможность изготовления тонких и мелких элементов оцениваю отдельно. Размер и детализацию согласовываем перед печатью.</p></div><picture class="service-art"><source media="(min-width: 1024px)" srcset="assets/service-creative-wide.png"><img src="assets/service-creative.png" alt=""></picture></div></article>
+        <article class="service service-finishing"><h3><button type="button" data-service aria-controls="finishing" aria-expanded="false"><span>Постобработка</span></button></h3><div id="finishing" class="service-details" hidden><div class="service-info"><p>Удаляю поддержки, зачищаю, шлифую и склеиваю напечатанные детали.</p><div class="service-specs"><p><span>Инструменты</span>Водостойкая шлифовальная бумага разной зернистости и маломощный ручной гравер.</p></div><p class="service-note">Способ обработки подбираю под материал и форму изделия. Окрашивание в услугу не входит.</p></div><picture class="service-art"><source media="(min-width: 1024px)" srcset="assets/service-finishing-wide.png"><img src="assets/service-finishing.png" alt=""></picture></div></article>
+        <article class="service service-modeling"><h3><button type="button" data-service aria-controls="modeling" aria-expanded="false"><span>3D-<br class="service-wide-break">моделирование</span></button></h3><div id="modeling" class="service-details" hidden><div class="service-info"><p>Создаю технические 3D-модели и дорабатываю готовую геометрию под вашу задачу. Для декоративных объектов использую скульптинг.</p><div class="service-specs"><p><span>Программы</span>SolidWorks | Autodesk Fusion | Blender</p></div><p class="service-note">Тестовые печати для проверки посадок и соединений входят в стоимость моделирования. Срок зависит от сложности модели. Изменения исходной геометрии по запросу заказчика оплачиваются отдельно.</p></div><picture class="service-art"><source media="(min-width: 1024px)" srcset="assets/service-modeling-wide.png"><img src="assets/service-modeling.png" alt=""></picture></div></article>
+        <article class="service service-scanning"><h3><button type="button" data-service aria-controls="scanning" aria-expanded="false"><span>3D-<br class="service-wide-break">сканирование</span></button></h3><div id="scanning" class="service-details" hidden><div class="service-info"><p>Планирую добавить оцифровку физических объектов, чтобы получать цифровую модель их поверхности для дальнейшего моделирования и подготовки к печати.</p><p class="service-note">После сканирования модель требует доработки: устранения дефектов, корректировки геометрии. Возможность сканирования зависит от размера, формы и поверхности предмета. Оборудование и точность укажу после запуска услуги.</p></div><picture class="service-art"><source media="(min-width: 1024px)" srcset="assets/service-scanning-wide.png"><img src="assets/service-scanning.png" alt=""></picture></div></article>
       </div>
     </section>
     <section class="section" id="works" aria-labelledby="works-title">
@@ -147,15 +147,15 @@
           <label class="form-field field-phone" for="phone">Номер телефона<span class="field-shape"><input id="phone" name="phone" type="tel" autocomplete="tel" required aria-describedby="phone-error"></span><span id="phone-error" data-error></span></label>
           <label class="form-field field-email" for="email">Почта<span class="field-shape"><input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error"></span><span id="email-error" data-error></span></label>
           <label class="form-field field-task" for="task">О задаче<span class="field-shape"><textarea id="task" name="task" rows="2" required aria-describedby="task-error"></textarea></span><span id="task-error" data-error></span></label>
-          <div class="form-agreement"><label><input id="consent" name="consent" type="checkbox" required aria-describedby="consent-error"> <span>Согласен на обработку персональных данных</span></label><span id="consent-error" data-error></span></div>
+          <div class="form-agreement"><label><input id="consent" name="consent" type="checkbox" required aria-describedby="consent-error"> <span>Согласен на обработку персональных данных</span></label><button class="placeholder-link privacy-control" type="button" aria-disabled="true">Политика конфиденциальности</button><span id="consent-error" data-error></span></div>
           <button type="submit" class="button form-submit"><span>Отправить <span>заявку</span></span></button>
           <p class="form-status" role="status" hidden></p>
         </form>
         <aside class="contact-socials">
           <h3>Или напишите мне напрямую</h3>
           <p>Можем обсудить детали задачи в личных сообщениях</p>
-          <a class="social social-telegram" role="link" aria-disabled="true"><img src="assets/telegram.png" width="67" height="59" alt="">Написать в Telegram</a>
-          <a class="social social-avito" role="link" aria-disabled="true"><img src="assets/avito.png" width="76" height="71" alt="">Связаться на Авито</a>
+          <button type="button" class="social social-telegram" aria-disabled="true"><img src="assets/telegram.png" width="67" height="59" alt="">Написать в Telegram</button>
+          <button type="button" class="social social-avito" aria-disabled="true"><img src="assets/avito.png" width="76" height="71" alt="">Связаться на Авито</button>
         </aside>
       </div>
     </section>
@@ -171,14 +171,14 @@
   </main>
   <footer class="wrap footer">
     <nav aria-label="Навигация в подвале"><strong>Навигация</strong><a href="#services">Услуги</a><a href="#works">Мои работы</a><a href="#about">Обо мне</a><a href="#faq">Частые вопросы</a></nav>
-    <a class="brand footer-brand" href="#top" aria-label="FIL — в начало"><img src="assets/logo-footer.svg" alt="FIL" width="1012" height="420"></a>
+    <a class="brand footer-brand" href="#top" aria-label="FIL — в начало"><img class="brand-light" src="assets/logo-footer.svg" alt="FIL" width="1012" height="420"><img class="brand-dark" src="assets/logo-footer-dark.svg" alt="FIL" width="856" height="355"></a>
 
     <div class="footer-contact">
       <strong>Связаться со мной</strong>
-      <a role="link" aria-disabled="true">Авито</a>
-      <a role="link" aria-disabled="true">Telegram</a>
+      <button type="button" class="placeholder-link" aria-disabled="true">Авито</button>
+      <button type="button" class="placeholder-link" aria-disabled="true">Telegram</button>
     </div>
-    <p class="footer-bottom"><strong>© 2026 FIL</strong> | <a href="#top">Наверх</a></p>
+    <p class="footer-bottom"><strong>© 2026 FIL</strong> | <button class="placeholder-link" type="button" aria-disabled="true">Политика конфиденциальности</button> | <a href="#top">Наверх</a></p>
     <p class="visually-hidden" data-diagnostics>Проверка подключения JavaScript.</p>
   </footer>
   <dialog class="detail-dialog" id="work-dialog" aria-labelledby="work-dialog-title" data-component="dialog">

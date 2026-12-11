@@ -520,11 +520,49 @@ function initCarousels() {
 }
 
 function initTicker() {
-  const track = document.querySelector('.ticker-track');
-  const copy = track.firstElementChild.cloneNode(true);
-  copy.setAttribute('aria-hidden', 'true');
-  track.append(copy);
-  track.classList.add('is-active');
+  const ticker = document.querySelector('.ticker');
+  const track = ticker.querySelector('.ticker-track');
+  const group = track.querySelector('.ticker-group');
+  const phrase = group.firstElementChild;
+  const secondGroup = group.cloneNode(false);
+  secondGroup.setAttribute('aria-hidden', 'true');
+  track.append(secondGroup);
+  let repetitions = 0;
+
+  function fillTicker() {
+    const phraseWidth = phrase.getBoundingClientRect().width;
+    if (!phraseWidth) {
+      return;
+    }
+
+    const needed = Math.ceil(ticker.clientWidth / phraseWidth);
+    track.style.setProperty('--ticker-duration', `${phraseWidth * needed / 49}s`);
+
+    if (repetitions === needed) {
+      return;
+    }
+
+    repetitions = needed;
+    group.replaceChildren(phrase);
+    secondGroup.replaceChildren();
+
+    for (let i = 0; i < repetitions; i++) {
+      if (i > 0) {
+        const copy = phrase.cloneNode(true);
+        copy.setAttribute('aria-hidden', 'true');
+        group.append(copy);
+      }
+
+      secondGroup.append(phrase.cloneNode(true));
+    }
+
+    track.classList.add('is-active');
+  }
+
+  const tickerResize = new ResizeObserver(fillTicker);
+  tickerResize.observe(ticker);
+  tickerResize.observe(phrase);
+  fillTicker();
 }
 
 function initCookies() {
