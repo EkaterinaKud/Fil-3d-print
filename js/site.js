@@ -47,22 +47,58 @@ function initHeader() {
   }, { passive: true });
 }
 
+function initMobileMenu() {
+  const button = document.querySelector('[data-menu-toggle]');
+  const menu = document.getElementById('mobile-menu');
+  const desktop = window.matchMedia('(min-width: 1024px)');
+
+  function setMenuOpen(isOpen) {
+    menu.hidden = !isOpen;
+    button.setAttribute('aria-expanded', String(isOpen));
+    button.setAttribute('aria-label', isOpen ? 'Закрыть меню' : 'Открыть меню');
+  }
+
+  button.addEventListener('click', () => {
+    setMenuOpen(menu.hidden);
+  });
+
+  menu.querySelectorAll('a[href]').forEach((link) => {
+    link.addEventListener('click', () => {
+      setMenuOpen(false);
+      const section = document.querySelector(link.hash);
+      section.setAttribute('tabindex', '-1');
+      section.focus({ preventScroll: true });
+    });
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !menu.hidden) {
+      setMenuOpen(false);
+      button.focus();
+    }
+  });
+
+  document.addEventListener('click', (event) => {
+    if (!menu.hidden && !menu.contains(event.target) && !button.contains(event.target)) {
+      setMenuOpen(false);
+    }
+  });
+
+  desktop.addEventListener('change', () => {
+    if (desktop.matches) {
+      setMenuOpen(false);
+    }
+  });
+}
+
 function initDialogs() {
   const dialogs = document.querySelectorAll('dialog');
-  const menuButton = document.querySelector('[data-menu-toggle]');
-  const menu = document.querySelector('#mobile-menu');
   let opener = null;
 
   function openDialog(dialog, button) {
     opener = button;
     dialog.showModal();
   }
-
-  menuButton.addEventListener('click', () => {
-    menuButton.setAttribute('aria-expanded', 'true');
-    menuButton.setAttribute('aria-label', 'Закрыть меню');
-    openDialog(menu, menuButton);
-  });
 
   document.addEventListener('click', (event) => {
     const button = event.target.closest('[data-open]');
@@ -111,11 +147,6 @@ function initDialogs() {
     });
 
     dialog.addEventListener('close', () => {
-      if (dialog === menu) {
-        menuButton.setAttribute('aria-expanded', 'false');
-        menuButton.setAttribute('aria-label', 'Открыть меню');
-      }
-
       if (destination) {
         destination.setAttribute('tabindex', '-1');
         destination.focus({ preventScroll: true });
@@ -128,12 +159,6 @@ function initDialogs() {
     });
   });
 
-  const desktop = window.matchMedia('(min-width: 1024px)');
-  desktop.addEventListener('change', () => {
-    if (desktop.matches && menu.open) {
-      menu.close();
-    }
-  });
 }
 
 function initAccordion() {
@@ -237,9 +262,13 @@ function initSlider() {
   let touchStartX = 0;
   let touchStartY = 0;
   let singleTouch = false;
+  let slideAnimations = [];
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   function showSlide(nextIndex) {
-    const focusWasOnSlide = document.activeElement === slides[index];
+    const previousIndex = index;
+    const outgoing = slides[previousIndex];
+    const focusWasOnSlide = document.activeElement === outgoing;
 
     if (nextIndex < 0) {
       index = slides.length - 1;
@@ -248,6 +277,17 @@ function initSlider() {
     } else {
       index = nextIndex;
     }
+
+    if (index === previousIndex) {
+      return;
+    }
+
+    slideAnimations.forEach((animation) => {
+      animation.cancel();
+    });
+    slides.forEach((slide) => {
+      slide.classList.remove('is-leaving');
+    });
 
     for (let i = 0; i < slides.length; i++) {
       if (i === index) {
@@ -265,6 +305,25 @@ function initSlider() {
 
     if (focusWasOnSlide) {
       slides[index].focus({ preventScroll: true });
+    }
+
+    if (!reducedMotion.matches) {
+      const direction = nextIndex > previousIndex ? 1 : -1;
+      const duration = { duration: 420, easing: 'cubic-bezier(.25,.65,.3,1)' };
+      outgoing.classList.add('is-leaving');
+      const exitAnimation = outgoing.animate([
+        { transform: 'translateX(0)' },
+        { transform: `translateX(${-direction * 100}%)` }
+      ], duration);
+      const enterAnimation = slides[index].animate([
+        { transform: `translateX(${direction * 100}%)` },
+        { transform: 'translateX(0)' }
+      ], duration);
+
+      exitAnimation.addEventListener('finish', () => {
+        outgoing.classList.remove('is-leaving');
+      });
+      slideAnimations = [exitAnimation, enterAnimation];
     }
 
     const current = String(index + 1).padStart(2, '0');
@@ -340,18 +399,39 @@ function initCarousels() {
     let resumeAt = 0;
     let dragging = false;
 
-    cards.forEach((card) => {
-      const copyBefore = card.cloneNode(true);
-      const copyAfter = card.cloneNode(true);
-      [copyBefore, copyAfter].forEach((copy) => {
-        copy.setAttribute('aria-hidden', 'true');
-        copy.tabIndex = -1;
-        copy.querySelectorAll('button').forEach((button) => {
-          button.tabIndex = -1;
-        });
-      });
-      first.before(copyBefore);
-      carousel.append(copyAfter);
+    function makeCopy(card, index) {
+      const copy = card.cloneNode(true);
+      const copyButton = copy.matches('button') ? copy : copy.querySelector('button');
+      const target = document.createElement('span');
+      target.className = copyButton.className;
+      target.textContent = copyButton.textContent;
+      target.dataset.carouselCopy = index;
+
+      if (copyButton === copy) {
+        target.setAttribute('aria-hidden', 'true');
+        return target;
+      }
+
+      copyButton.replaceWith(target);
+      copy.setAttribute('aria-hidden', 'true');
+      return copy;
+    }
+
+    cards.forEach((card, index) => {
+      first.before(makeCopy(card, index));
+      carousel.append(makeCopy(card, index));
+    });
+
+    carousel.addEventListener('click', (event) => {
+      const proxy = event.target.closest('[data-carousel-copy]');
+
+      if (proxy) {
+        const card = cards[Number(proxy.dataset.carouselCopy)];
+        const button = card.matches('button') ? card : card.querySelector('button');
+        carousel.scrollLeft = card.offsetLeft - (carousel.clientWidth - card.offsetWidth) / 2;
+        position = carousel.scrollLeft;
+        button.click();
+      }
     });
 
     function adjustPosition() {
@@ -523,27 +603,16 @@ function initForm() {
 
     if (firstInvalid) {
       result.textContent = 'Проверьте выделенные поля.';
-      firstInvalid.focus();
+      firstInvalid.focus({ preventScroll: true });
     } else {
       result.textContent = `Спасибо, ${name}! Данные успешно прошли проверку.`;
     }
   });
 }
 
-function initPlaceholders() {
-  const buttons = document.querySelectorAll('[data-placeholder]');
-  const result = document.querySelector('[data-placeholder-status]');
-
-  buttons.forEach((button) => {
-    button.addEventListener('click', () => {
-      result.hidden = false;
-      result.textContent = `«${button.textContent.trim()}» пока недоступно.`;
-    });
-  });
-}
-
 initTheme();
 initHeader();
+initMobileMenu();
 initDialogs();
 initAccordion();
 initServices();
@@ -552,4 +621,3 @@ initCarousels();
 initTicker();
 initCookies();
 initForm();
-initPlaceholders();
