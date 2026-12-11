@@ -236,6 +236,7 @@ function initSlider() {
   let index = 0;
   let touchStartX = 0;
   let touchStartY = 0;
+  let singleTouch = false;
 
   function showSlide(nextIndex) {
     const focusWasOnSlide = document.activeElement === slides[index];
@@ -294,11 +295,17 @@ function initSlider() {
   });
 
   slider.addEventListener('touchstart', (event) => {
+    singleTouch = event.touches.length === 1;
     touchStartX = event.changedTouches[0].clientX;
     touchStartY = event.changedTouches[0].clientY;
   }, { passive: true });
 
   slider.addEventListener('touchend', (event) => {
+    if (!singleTouch) {
+      return;
+    }
+
+    singleTouch = false;
     const distanceX = event.changedTouches[0].clientX - touchStartX;
     const distanceY = event.changedTouches[0].clientY - touchStartY;
 
@@ -308,6 +315,13 @@ function initSlider() {
         showSlide(index + 1);
       } else {
         showSlide(index - 1);
+      }
+    } else if (Math.abs(distanceX) < 8 && Math.abs(distanceY) < 8) {
+      const link = event.target.closest('[data-slide].is-active');
+
+      if (link) {
+        event.preventDefault();
+        link.click();
       }
     }
   }, { passive: false });
