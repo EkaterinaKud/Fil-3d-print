@@ -360,7 +360,7 @@ body:has(.cookie:not([hidden])) .placeholder-status { bottom: 94px; }
   transform: none;
 }
 .faq-item:not(.is-open) h3 button span::after { content: none; }
-[data-theme="dark"] .telegram img { filter: hue-rotate(133deg); }
+[data-theme="dark"] .telegram img { filter: hue-rotate(-168deg); }
 
 @media (max-width: 540px) {
   .theme-button span, .menu-button span { width: 24px; height: 24px; }
