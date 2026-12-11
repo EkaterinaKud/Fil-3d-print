@@ -136,53 +136,6 @@ function initDialogs() {
   });
 }
 
-function initTabs() {
-  const tabs = document.querySelectorAll('[data-tab]');
-
-  function selectTab(selectedTab) {
-    tabs.forEach((tab) => {
-      const panel = document.getElementById(tab.getAttribute('aria-controls'));
-      const isSelected = tab === selectedTab;
-      tab.setAttribute('aria-selected', String(isSelected));
-      panel.hidden = !isSelected;
-
-      if (isSelected) {
-        tab.classList.add('is-active');
-        tab.tabIndex = 0;
-      } else {
-        tab.classList.remove('is-active');
-        tab.tabIndex = -1;
-      }
-    });
-  }
-
-  tabs.forEach((tab, index) => {
-    tab.addEventListener('click', () => {
-      selectTab(tab);
-    });
-
-    tab.addEventListener('keydown', (event) => {
-      let nextIndex = index;
-
-      if (event.key === 'ArrowRight') {
-        nextIndex = (index + 1) % tabs.length;
-      } else if (event.key === 'ArrowLeft') {
-        nextIndex = (index - 1 + tabs.length) % tabs.length;
-      } else if (event.key === 'Home') {
-        nextIndex = 0;
-      } else if (event.key === 'End') {
-        nextIndex = tabs.length - 1;
-      } else {
-        return;
-      }
-
-      event.preventDefault();
-      selectTab(tabs[nextIndex]);
-      tabs[nextIndex].focus();
-    });
-  });
-}
-
 function initAccordion() {
   const buttons = document.querySelectorAll('[data-accordion]');
 
@@ -197,11 +150,11 @@ function initAccordion() {
         if (item === button && willOpen) {
           item.setAttribute('aria-expanded', 'true');
           card.classList.add('is-open');
-          panel.hidden = false;
+          panel.inert = false;
         } else {
           item.setAttribute('aria-expanded', 'false');
           card.classList.remove('is-open');
-          panel.hidden = true;
+          panel.inert = true;
         }
       });
     });
@@ -232,6 +185,13 @@ function initServices() {
     openedButton = selectedButton;
   }
 
+  grid.addEventListener('focusin', (event) => {
+    if (openedButton && event.target !== openedButton) {
+      showService(null);
+      openedByHover = false;
+    }
+  });
+
   buttons.forEach((button) => {
     button.addEventListener('click', () => {
       if (button === openedButton && !openedByHover) {
@@ -244,8 +204,8 @@ function initServices() {
     });
 
     button.addEventListener('pointerenter', (event) => {
-      if (event.pointerType === 'mouse' && !openedButton &&
-          window.matchMedia('(min-width: 1024px)').matches) {
+      if (event.pointerType === 'mouse' && openedButton !== button &&
+          (!openedButton || openedByHover) && window.matchMedia('(hover: hover)').matches) {
         openedByHover = true;
         showService(button);
       }
@@ -278,6 +238,8 @@ function initSlider() {
   let touchStartY = 0;
 
   function showSlide(nextIndex) {
+    const focusWasOnSlide = document.activeElement === slides[index];
+
     if (nextIndex < 0) {
       index = slides.length - 1;
     } else if (nextIndex >= slides.length) {
@@ -288,16 +250,20 @@ function initSlider() {
 
     for (let i = 0; i < slides.length; i++) {
       if (i === index) {
-        slides[i].hidden = false;
+        slides[i].inert = false;
         slides[i].classList.add('is-active');
         dots[i].classList.add('is-active');
         dots[i].setAttribute('aria-current', 'true');
       } else {
-        slides[i].hidden = true;
+        slides[i].inert = true;
         slides[i].classList.remove('is-active');
         dots[i].classList.remove('is-active');
         dots[i].removeAttribute('aria-current');
       }
+    }
+
+    if (focusWasOnSlide) {
+      slides[index].focus({ preventScroll: true });
     }
 
     const current = String(index + 1).padStart(2, '0');
@@ -337,13 +303,14 @@ function initSlider() {
     const distanceY = event.changedTouches[0].clientY - touchStartY;
 
     if (Math.abs(distanceX) > 40 && Math.abs(distanceX) > Math.abs(distanceY)) {
+      event.preventDefault();
       if (distanceX < 0) {
         showSlide(index + 1);
       } else {
         showSlide(index - 1);
       }
     }
-  }, { passive: true });
+  }, { passive: false });
 }
 
 function initCarousels() {
@@ -564,7 +531,6 @@ function initPlaceholders() {
 initTheme();
 initHeader();
 initDialogs();
-initTabs();
 initAccordion();
 initServices();
 initSlider();
