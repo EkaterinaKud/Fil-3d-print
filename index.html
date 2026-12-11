@@ -7,17 +7,18 @@
   <title>FIL — 3D-печать на заказ</title>
   <link rel="stylesheet" href="css/styles.css">
   <script src="js/diagnostics.js" defer></script>
+  <script src="js/site.js" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">К содержанию</a>
   <header class="site-header" data-component="menu">
     <div class="wrap header-inner">
-      <a class="brand" href="#top" aria-label="FIL — в начало"><img src="assets/logo-dark.png" alt="FIL" width="104" height="43"></a>
+      <a class="brand" href="#top" aria-label="FIL — в начало"><img class="brand-light" src="assets/logo-light.png" alt="FIL" width="134" height="56"><img class="brand-dark" src="assets/logo-dark.png" alt="FIL" width="104" height="43"></a>
       <nav class="desktop-nav" aria-label="Основная навигация">
         <a href="#services">Услуги</a><a href="#works">Работы</a><a href="#contact">Контакты</a><a href="#about">Обо мне</a>
         <a class="cut button" href="#contact">Обсудить задачу</a>
       </nav>
-      <button class="icon theme-button" type="button" data-theme-toggle aria-label="Включить тёмную тему" aria-pressed="false"><span aria-hidden="true">☾</span></button>
+      <button class="icon theme-button" type="button" data-theme-toggle aria-label="Включить тёмную тему" aria-pressed="false"><span aria-hidden="true"></span></button>
       <button class="icon menu-button" type="button" data-menu-toggle aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-menu"><span aria-hidden="true"></span></button>
     </div>
     <dialog class="mobile-menu" id="mobile-menu" aria-label="Мобильное меню">
@@ -30,7 +31,7 @@
   </header>
   <main id="main">
     <section class="hero wrap" aria-labelledby="hero-title">
-      <h1 id="hero-title"><span class="hero-mark">3D</span><span class="hero-title">печать<br> на заказ</span></h1>
+      <h1 id="hero-title"><span class="hero-mark">3D</span> <span class="hero-title">печать<br> на заказ</span></h1>
       <p class="hero-copy">Помогаю моделировать и создавать изделия для творчества, работы и повседневных задач. Работаю с готовыми моделями и разрабатываю новые по вашим образцам. Выполняю 3D-сканирование, печать и постобработку.</p>
       <div class="hero-actions"><a class="cut button" href="#contact">Обсудить задачу</a><a class="work-link" href="#works">Мои работы <span aria-hidden="true">&gt;</span></a></div>
     </section>
@@ -47,23 +48,25 @@
         </div>
       </article>
       <article class="slide slide-part" data-slide hidden>
-        <div class="wrap slide-inner"><div class="slide-copy"><h2>Впишется<br>как родная</h2><p>Пластиковые детали<br>по образцам и размерам</p><a class="cut button" href="#contact">Заказать<br>деталь</a></div></div>
+        <div class="wrap slide-inner"><div class="slide-copy"><h2>Впишется<br>как родная</h2><p>Пластиковые детали<br>по образцам и размерам</p><a class="cut button" href="#contact">Заказать<br>деталь</a></div>
+          <img class="slide-image" src="assets/bracket.png" alt="Графитовый автомобильный кронштейн, напечатанный на 3D-принтере" width="707" height="646">
+        </div>
       </article>
       <p class="slide-count" data-slide-count aria-live="polite">01 / 02</p>
       <div class="slide-controls" aria-label="Управление слайдером">
-        <button type="button" data-slide-step="-1" aria-label="Предыдущий слайд"><img src="assets/slide-next.png" alt="" width="56" height="56"></button>
-        <button type="button" data-slide-step="1" aria-label="Следующий слайд"><img src="assets/slide-next.png" alt="" width="56" height="56"></button>
+        <button type="button" data-slide-step="-1" aria-label="Предыдущий слайд"><img src="assets/slide-next.png" alt="" width="56" height="56"><img class="part-arrow" src="assets/slide-prev-blue.png" alt="" width="56" height="56"></button>
+        <button type="button" data-slide-step="1" aria-label="Следующий слайд"><img src="assets/slide-next.png" alt="" width="56" height="56"><img class="part-arrow" src="assets/slide-next-blue.png" alt="" width="56" height="56"></button>
       </div>
       <div class="slide-dots" aria-label="Выбор слайда"><button type="button" class="is-active" data-slide-to="0" aria-label="Первый слайд" aria-current="true"></button><button type="button" data-slide-to="1" aria-label="Второй слайд"></button></div>
     </section>
     <section class="section wrap" id="services" aria-labelledby="services-title">
       <h2 id="services-title">Что я предлагаю</h2>
       <div class="service-grid" data-component="services">
-        <article class="service service-engineering"><h3><button type="button" data-service aria-controls="engineering" aria-expanded="false">Инженерная<br>3D-печать</button></h3><div id="engineering" class="service-details" hidden><p>Функциональные детали по готовой модели, чертежу или образцу.</p><button class="button cut" type="button" data-placeholder>Подробнее</button></div></article>
-        <article class="service service-creative"><h3><button type="button" data-service aria-controls="creative" aria-expanded="false">Творческая<br>3D-печать</button></h3><div id="creative" class="service-details" hidden><p>Фигурки, именные подарки и предметы для интерьера.</p><button class="button cut" type="button" data-placeholder>Подробнее</button></div></article>
-        <article class="service service-finishing"><h3><button type="button" data-service aria-controls="finishing" aria-expanded="false">Постобработка</button></h3><div id="finishing" class="service-details" hidden><p>Удаление поддержек, зачистка, шлифовка и склейка деталей.</p><button class="button cut" type="button" data-placeholder>Подробнее</button></div></article>
-        <article class="service service-modeling"><h3><button type="button" data-service aria-controls="modeling" aria-expanded="false">3D-моделирование</button></h3><div id="modeling" class="service-details" hidden><p>Создание и доработка моделей по фотографиям, эскизам и размерам.</p><button class="button cut" type="button" data-placeholder>Подробнее</button></div></article>
-        <article class="service service-scanning"><h3><button type="button" data-service aria-controls="scanning" aria-expanded="false">3D-сканирование</button></h3><div id="scanning" class="service-details" hidden><p>Подготовка цифровой модели по физическому образцу.</p><button class="button cut" type="button" data-placeholder>Подробнее</button></div></article>
+        <article class="service service-engineering"><h3><button type="button" data-service aria-controls="engineering" aria-expanded="false">Инженерная<br>3D-печать</button></h3><div id="engineering" class="service-details" hidden><div class="service-info"><p>Изготавливаю корпуса, крышки, держатели, переходники и другие функциональные детали.</p><p>Материалы — PETG, PETG-CF, TPU 95A. Принтер Elegoo Centauri Carbon 2 Combo.</p><p class="service-note">Не беру в работу несущие и крупногабаритные детали, изделия с особыми требованиями к износостойкости и температуре эксплуатации.</p></div><img class="service-art" src="assets/service-engineering.png" alt=""><button class="button cut" type="button" data-placeholder>Подробнее</button></div></article>
+        <article class="service service-creative"><h3><button type="button" data-service aria-controls="creative" aria-expanded="false">Творческая<br>3D-печать</button></h3><div id="creative" class="service-details" hidden><div class="service-info"><p>Печатаю фигурки, именные подарки и другие предметы для интерьера.</p><p>Материалы — PETG, PLA. Принтер Elegoo Centauri Carbon 2 Combo.</p><p class="service-note">Возможность изготовления тонких и мелких элементов оцениваю отдельно. Размер и детализацию согласовываем перед печатью.</p></div><img class="service-art" src="assets/service-creative.png" alt=""><button class="button cut" type="button" data-placeholder>Подробнее</button></div></article>
+        <article class="service service-finishing"><h3><button type="button" data-service aria-controls="finishing" aria-expanded="false">Постобработка</button></h3><div id="finishing" class="service-details" hidden><div class="service-info"><p>Удаляю поддержки, зачищаю, шлифую и склеиваю напечатанные детали.</p><p>Инструменты — водостойкая шлифовальная бумага и маломощный ручной гравер.</p><p class="service-note">Способ обработки подбираю под материал и форму изделия. Окрашивание в услугу не входит.</p></div><img class="service-art" src="assets/service-finishing.png" alt=""><button class="button cut" type="button" data-placeholder>Подробнее</button></div></article>
+        <article class="service service-modeling"><h3><button type="button" data-service aria-controls="modeling" aria-expanded="false">3D-моделирование</button></h3><div id="modeling" class="service-details" hidden><div class="service-info"><p>Создаю технические 3D-модели и дорабатываю готовую геометрию.</p><p>Программы — SolidWorks, Autodesk Fusion, Blender.</p><p class="service-note">Тестовые печати для проверки посадок и соединений входят в стоимость моделирования. Срок зависит от сложности модели.</p></div><img class="service-art" src="assets/service-modeling.png" alt=""><button class="button cut" type="button" data-placeholder>Подробнее</button></div></article>
+        <article class="service service-scanning"><h3><button type="button" data-service aria-controls="scanning" aria-expanded="false">3D-сканирование</button></h3><div id="scanning" class="service-details" hidden><div class="service-info"><p>Планирую добавить оцифровку физических объектов, чтобы получать цифровую модель их поверхности.</p><p class="service-note">Возможность сканирования зависит от размера, формы и поверхности предмета. Оборудование и точность укажу после запуска услуги.</p></div><img class="service-art" src="assets/service-scanning.png" alt=""><button class="button cut" type="button" data-placeholder>Подробнее</button></div></article>
       </div>
     </section>
     <section class="section" id="works" aria-labelledby="works-title">
@@ -101,18 +104,21 @@
           <div class="review-heading"><h3>Дмитрий</h3><span class="stars" aria-label="5 из 5"></span></div>
           <p class="review-type">3D-моделирование</p>
           <p data-review-text>Обратился с задачей сделать держатель под нестандартное крепление. Были только размеры и набросок. Филипп подготовил модель, на тестовой печати проверил соединение и уточнил посадку.</p>
-          <div class="review-footer"><span></span><button class="cut button" type="button" data-open="review-dialog">Читать полностью</button></div>
+          <p data-review-full hidden>Обратился с задачей сделать держатель под нестандартное крепление. Готовой модели не было — только размеры и набросок от руки. Филипп уточнил, как должны соединяться детали и где нужно оставить свободное место, после чего подготовил модель. На тестовой печати проверили соединение и уточнили посадку. Удобно, что эта проверка уже входила в стоимость моделирования. Готовый держатель подошёл без дополнительных доработок. Для меня большой плюс, что моделирование и печать можно заказать у одного человека: не пришлось отдельно объяснять задачу нескольким исполнителям.</p>
+          <div class="review-footer"><span>1 декабря</span><button class="cut button" type="button" data-open="review-dialog">Читать полностью</button></div>
         </article>
         <article class="review">
           <div class="review-heading"><h3>Алексей</h3><span class="stars" aria-label="5 из 5"></span></div>
           <p class="review-type">Инженерная 3D-печать</p>
           <p data-review-text>Заказывал корпус для электроники по своим размерам. Филипп помог уточнить расположение отверстий и подобрать материал. Перед изготовлением проверили посадку крышки — всё сошлось, плата встала на место.</p>
+          <p data-review-full hidden>Заказывал корпус для электроники по своим размерам. Было важно, чтобы внутри поместилась плата, а разъёмы совпали с отверстиями. Филипп помог уточнить размеры, расположение креплений и подобрать материал. Перед изготовлением проверили посадку крышки — всё сошлось, плата встала на место. По ходу работы получал фотографии и понимал, на каком этапе находится заказ. Готовый корпус получился аккуратным, ничего дополнительно подрезать или подгонять не пришлось. Особенно понравилось, что все спорные моменты обсудили заранее. Спасибо за внимательное отношение к задаче!</p>
           <div class="review-footer"><span>12 ноября</span><button class="cut button" type="button" data-open="review-dialog">Читать полностью</button></div>
         </article>
         <article class="review">
           <div class="review-heading"><h3>Анна</h3><span class="stars" aria-label="5 из 5"></span></div>
           <p class="review-type">Творческая 3D-печать</p>
           <p data-review-text>Хотела подарить подруге фигурку её любимого персонажа. Согласовали размер и цвет, Филипп объяснил, какие мелкие элементы получится напечатать, а какие лучше упростить. Фигурка получилась аккуратной.</p>
+          <p data-review-full hidden>Хотела подарить подруге фигурку её любимого персонажа, но совсем не разбиралась в 3D-печати. Написала Филиппу, отправила примеры и рассказала, какой результат представляю. Вместе согласовали размер и цвет. Он объяснил, какие мелкие элементы получится воспроизвести, а какие лучше немного упростить, чтобы они не были слишком хрупкими. Перед печатью уточнили детали, поэтому я уже понимала, как будет выглядеть подарок. Фигурка получилась аккуратной, подруга сразу узнала персонажа и очень обрадовалась. Приятно, что можно прийти с идеей и получить помощь с её воплощением.</p>
           <div class="review-footer"><span>14 ноября</span><button class="cut button" type="button" data-open="review-dialog">Читать полностью</button></div>
         </article>
       </div>
@@ -131,9 +137,9 @@
         </form>
         <aside class="contact-links">
           <div><h3>Или напишите мне напрямую</h3><p>Можем обсудить детали задачи в личных сообщениях</p></div>
-          <button class="cut social telegram" type="button" data-placeholder><span aria-hidden="true">➤</span> Написать в Telegram</button>
+          <button class="cut social telegram" type="button" data-placeholder><img src="assets/telegram.png" alt="" width="67" height="59"> Написать в Telegram</button>
           <button class="cut social avito" type="button" data-placeholder><img src="assets/avito.png" alt="" width="76" height="71"> Связаться на Авито</button>
-          <p class="visually-hidden" data-placeholder-status role="status"></p>
+          <p class="placeholder-status" data-placeholder-status role="status" hidden></p>
         </aside>
       </div>
     </section>
@@ -149,18 +155,26 @@
   </main>
   <footer class="wrap footer">
     <nav aria-label="Навигация в подвале"><strong>Навигация</strong><a href="#services">Услуги</a><a href="#works">Мои работы</a><a href="#about">Обо мне</a><a href="#faq">Частые вопросы</a></nav>
-    <a class="brand" href="#top" aria-label="FIL — в начало"><img src="assets/logo-dark.png" alt="FIL" width="104" height="43"></a>
+    <a class="brand" href="#top" aria-label="FIL — в начало"><img class="brand-light" src="assets/logo-light.png" alt="FIL" width="134" height="56"><img class="brand-dark" src="assets/logo-dark.png" alt="FIL" width="104" height="43"></a>
     <div class="footer-contact"><strong>Связаться со мной</strong><button class="plain" type="button" data-placeholder>Авито</button><button class="plain" type="button" data-placeholder>Telegram</button></div>
     <p class="footer-bottom"><strong>© 2026 FIL</strong> | <button class="plain" type="button" data-placeholder>Политика конфиденциальности</button> | <a href="#top">Наверх</a></p>
     <p class="visually-hidden" data-diagnostics>Проверка подключения JavaScript.</p>
   </footer>
   <dialog class="detail-dialog" id="work-dialog" aria-labelledby="work-dialog-title" data-component="dialog">
-    <button class="icon close" type="button" data-dialog-close aria-label="Закрыть работу">×</button><h2 id="work-dialog-title">Мои работы</h2>
-    <div class="work-preview"></div><p>3D-печать на заказ</p><a class="button cut" href="#contact" data-dialog-link>Обсудить задачу</a>
+    <button class="icon close" type="button" data-dialog-close aria-label="Закрыть работу"><span aria-hidden="true"></span></button>
+    <div class="work-detail">
+      <div class="work-preview" aria-hidden="true"></div>
+      <div class="work-description">
+        <h2 id="work-dialog-title">Крышка батарейного отсека</h2>
+        <p>Моделирование и печать</p>
+        <p>Замена потерянной крышки пульта. Модель создана по размерам корпуса с учётом креплений и защёлки. Деталь напечатана из PETG, посадка проверена тестовой печатью.</p>
+        <a class="button cut" href="#contact">Обсудить похожий проект</a>
+      </div>
+    </div>
   </dialog>
   <dialog class="detail-dialog" id="review-dialog" aria-labelledby="review-dialog-title" data-component="dialog">
-    <button class="icon close" type="button" data-dialog-close aria-label="Закрыть отзыв">×</button><h2 id="review-dialog-title">Отзыв</h2><p data-dialog-review-type></p><p data-dialog-review-text></p>
+    <button class="icon close" type="button" data-dialog-close aria-label="Закрыть отзыв"><span aria-hidden="true"></span></button><h2 id="review-dialog-title">Отзыв</h2><span class="stars" aria-label="5 из 5"></span><p class="review-type" data-dialog-review-type></p><p data-dialog-review-text></p><p class="review-date" data-dialog-review-date></p>
   </dialog>
-  <aside class="cookie" data-component="cookie" aria-label="Уведомление о cookies" hidden><p>Сайт сохраняет выбранную тему и закрытие этого уведомления в вашем браузере.</p><button type="button" class="cut button" data-cookie-close>Понятно</button></aside>
+  <aside class="cookie" data-component="cookie" aria-label="Уведомление о cookies" hidden><p>Сайт сохраняет выбранную тему и закрытие этого уведомления в вашем браузере. <button class="plain" type="button" data-placeholder>Политика конфиденциальности</button>.</p><button type="button" class="cut button" data-cookie-close>Понятно</button></aside>
 </body>
 </html>
