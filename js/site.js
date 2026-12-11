@@ -593,6 +593,7 @@ function initForm() {
     const fieldError = document.getElementById(input.getAttribute('aria-describedby'));
     input.setAttribute('aria-invalid', String(message !== ''));
     fieldError.textContent = message;
+    fieldError.classList.toggle('has-entered-value', message !== '' && input.type !== 'checkbox' && input.value.trim() !== '');
   }
 
   fields.forEach((input) => {

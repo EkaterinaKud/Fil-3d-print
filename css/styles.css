@@ -310,7 +310,6 @@ dialog::backdrop { background: var(--backdrop); }
 .service-engineering { --row: 1; --column: 1; --right: 1; --shape: polygon(8% 0, 100% 0, calc(100% - var(--tile-slant)) 100%, 0 100%, 0 30%); }
 .service-creative { --row: 1; --column: 3; --left: 1; --right: 1; --shape: polygon(var(--tile-slant) 0, 100% 0, calc(100% - var(--tile-slant)) 100%, 0 100%); }
 .service-finishing { --row: 1; --column: 5; --left: 1; --shape: polygon(var(--tile-slant) 0, 100% 0, 100% 100%, 0 100%); }
-.service-modeling { --row: 2; --column: 1; --columns: 3; --right: 1; --shape: polygon(0 0, 100% 0, calc(100% - var(--tile-slant)) 100%, 0 100%); }
 .service-scanning { --row: 2; --column: 4; --columns: 3; --left: 1; --shape: polygon(var(--tile-slant) 0, 100% 0, 100% 72%, 92% 100%, 0 100%); }
 .service h3 button {
   position: relative;
@@ -408,12 +407,12 @@ dialog::backdrop { background: var(--backdrop); }
 .field-task .field-shape { clip-path: polygon(4.7% 0, 100% 0, 90.5% 100%, 0 100%, 0 50%); }
 .field-shape input, .field-shape textarea {
   display: block; width: 100%; height: 100%; min-width: 0; border: 0; border-radius: 0;
-  padding: .18em 10% .18em 5.5%; color: #202124; background: transparent; resize: none;
+  padding: .18em 10% .18em var(--field-text-indent, 5.5%); color: #202124; background: transparent; resize: none;
   font: 400 max(16px, .78em)/1.2 var(--body);
 }
 .field-shape input:focus, .field-shape textarea:focus { outline: none; }
 .field-shape:has([aria-invalid="true"]) { background-color: #ffe4ed; }
-.form-field [data-error] { position: absolute; top: calc(var(--input-y) + var(--white-height, 51.27%) - 1em - 3px); left: 0; padding-left: 4px; color: #692447; font-size: clamp(9px, 1.05cqw, 14px); line-height: 1; pointer-events: none; }
+.form-field [data-error] { position: absolute; top: calc(var(--input-y) + var(--white-height, 51.27%) / 2); left: var(--field-text-indent, 5.5%); transform: translateY(-50%); color: #692447; font-size: clamp(9px, 1.05cqw, 14px); line-height: 1; pointer-events: none; }
 .form-agreement { position: absolute; top: 81.9%; left: 1.2%; width: 48%; display: grid; gap: .25em; font: 400 clamp(9px, .92cqw, 12px)/1.1 var(--body); }
 .form-agreement label { display: flex; align-items: center; gap: .48em; }
 .form-agreement input { flex: none; margin: 0; accent-color: var(--ink); }
@@ -438,16 +437,6 @@ dialog::backdrop { background: var(--backdrop); }
 
 @media (max-width: 1023px) {
   .slide-stack { aspect-ratio: 768 / 402; }
-  .service-grid { --tile-height: clamp(90px, 18.23vw, 140px); --tile-slant: clamp(33px, 7vw, 54px); grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .service-engineering, .service-creative { --column: 1; --columns: 1; --left: 0; --shape: polygon(0 0, 100% 0, calc(100% - var(--tile-slant)) 100%, 0 100%); }
-  .service-creative { --row: 2; }
-  .service-finishing, .service-modeling { --column: 2; --columns: 1; --left: 1; --right: 0; --shape: polygon(var(--tile-slant) 0, 100% 0, 100% 100%, 0 100%); }
-  .service-modeling { --row: 2; }
-  .service-scanning { --row: 3; --column: 1; --columns: 2; --left: 0; --shape: polygon(0 0, 100% 0, 100% 78%, 97% 100%, 0 100%); }
-  .service-engineering h3 button, .service-creative h3 button, .service-scanning h3 button { padding-left: .55em; }
-  .service-modeling h3 button { align-items: flex-start; justify-content: flex-end; text-align: right; }
-  .service-scanning h3 button { align-items: flex-start; justify-content: flex-start; text-align: left; }
-  .service-note { display: none; }
   .contact-form { width: 75.28%; aspect-ratio: 530 / 448; --form-cut: polygon(5% 0, 100% 0, 51.8% 100%, 0 100%, 0 9%); font-size: clamp(12px, 2.84cqw, 20px); }
   .form-field { --field-x: 2.26%; --label-indent: 0%; --input-y: 46%; }
   .field-name { --label-y: 1.56%; --field-width: 89.6%; --label-indent: 4.53%; }
@@ -476,10 +465,6 @@ dialog::backdrop { background: var(--backdrop); }
   .hero-actions .button { min-height: 34px; font-size: 15px; }
   .ticker { padding-block: 8px; font-size: 8px; }
   .showcase { margin-top: clamp(25px, 10vw, 45px); }
-  .service-grid { --tile-height: clamp(78px, 24vw, 100px); --tile-gap: 6px; --tile-slant: clamp(28px, 12vw, 52px); }
-  .service h3 button { padding: .45em .55em; font-size: clamp(12px, 4vw, 16px); }
-  .service-details { padding-top: 8px; }
-  .service-info { font-size: clamp(8.5px, 2.8vw, 12px); gap: .2em; }
   .about-grid { --about-art-height: clamp(210px, 66vw, 305px); }
   .about-copy h3 { font-size: clamp(20px, 6.25vw, 34px); }
   .about-copy .about-role { font-size: clamp(8px, 2.5vw, 13px); max-width: 62%; margin-bottom: 13px; }
@@ -508,7 +493,8 @@ dialog::backdrop { background: var(--backdrop); }
   .field-name .field-shape { clip-path: polygon(7% 0, 100% 0, 93% 100%, 0 100%); }
   .field-task { --white-height: 71.2%; }
   .field-task .field-shape { clip-path: polygon(0 0, 100% 0, 82.4% 100%, 0 100%); }
-  .field-shape input, .field-shape textarea { padding-left: 8%; padding-right: 19%; }
+  .form-field { --field-text-indent: 8%; }
+  .field-shape input, .field-shape textarea { padding-right: 19%; }
   .form-field [data-error] { font-size: 9px; }
   .form-agreement { top: 77%; left: 2.72%; width: 38%; font-size: clamp(7.5px, 2.25cqw, 10px); }
   .form-agreement input { width: 11px; height: 11px; }
@@ -586,7 +572,6 @@ a[aria-disabled="true"] { color: inherit; cursor: default; }
 }
 @media (max-width: 540px) {
   .mobile-menu { right: 0; }
-  .service-specs { display: grid; }
 }
 
 .detail-dialog .close { --close-rest: var(--link-hover); --close-hover: #5140e1; --close-pressed: #4333cd; color: var(--close-rest); }
@@ -635,7 +620,7 @@ a[aria-disabled="true"] { color: inherit; cursor: default; }
 .contact-form .field-shape:focus-within { background: #fff; }
 .contact-form .field-shape:has([aria-invalid="true"]) { background-color: #ffe4ed; }
 .form-agreement [data-error] { margin-left: 0; font-size: inherit; white-space: nowrap; }
-.field-shape :is(input, textarea)[aria-invalid="true"] { padding-bottom: .65em; }
+.form-field:has(.has-entered-value) .field-shape :is(input, textarea) { padding-bottom: .65em; }
 
 .faq-item.is-open h3 button span::before {
   width: 100%; height: 100%;
@@ -723,7 +708,8 @@ a[aria-disabled="true"] { color: inherit; cursor: default; }
 }
 
 .placeholder-link { font: inherit; text-align: inherit; }
-.placeholder-link:is(:hover, :focus-visible) { color: var(--link-hover); text-decoration: underline; }
+.placeholder-link:is(:hover, :focus-visible) { color: var(--link-hover); }
+.footer-bottom .placeholder-link:is(:hover, :focus-visible) { text-decoration: underline; }
 .placeholder-link:active { color: var(--link-active); }
 .privacy-control { justify-self: start; margin-left: calc(13px + .48em); }
 .privacy-control:is(:hover, :focus-visible) { color: var(--on-accent); text-decoration: underline; }
@@ -748,16 +734,181 @@ a[aria-disabled="true"] { color: inherit; cursor: default; }
 @media (min-width: 541px) and (max-width: 1023px) {
   .about-copy > p.about-process { width: 55%; }
 }
+
+.field-task [data-error] { top: calc(var(--input-y) + 4px); transform: none; }
+.form-field [data-error].has-entered-value {
+  top: calc(var(--input-y) + var(--white-height, 51.27%) - 1em - 3px);
+  transform: none;
+}
+.service-summary-compact { display: none; }
+
 @media (max-width: 1023px) {
-  .service-engineering .service-details, .service-creative .service-details, .service-scanning .service-details {
-    --detail-text-start: 31%;
-    --detail-text-end: 24%;
+  #services { container-type: inline-size; }
+  .service-grid {
+    --tile-height: clamp(95px, 19.886cqw, 160px);
+    --tile-gap: clamp(10px, 2.273cqw, 18px);
+    --tile-slant: calc(var(--tile-height) * .57735);
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: 0;
   }
-  .service-finishing .service-details, .service-modeling .service-details {
-    --detail-text-start: 22%;
-    --detail-text-end: 31%;
+  .service h3 { grid-area: var(--row) / 1; pointer-events: none; }
+  .service h3 button {
+    width: var(--compact-width, 100%);
+    margin-left: var(--compact-left, 0%);
+    padding: var(--label-top) var(--label-side);
+    font-size: var(--label-size);
+    border-radius: 4px;
+    align-items: flex-start;
+    pointer-events: auto;
   }
-  .service-finishing .service-art, .service-modeling .service-art, .service-scanning .service-art { --service-band-edge: 88%; }
-  .service-scanning .service-art { left: auto; right: 0; object-position: right center; --service-band-edge: 24%; }
-  .service-modeling .service-art::after { left: var(--service-band-edge); right: auto; transform: skewX(30deg); }
+  .service {
+    --label-size: clamp(16px, 3.409cqw, 25px);
+    --label-top: clamp(4px, .852cqw, 7px);
+    --label-side: clamp(7px, 1.705cqw, 13px);
+    --open-cut: inset(0 round 4px);
+    --copy-size: clamp(11px, 2.273cqw, 17px);
+    --spec-size: clamp(8px, 1.705cqw, 13px);
+    --note-size: clamp(7px, 1.42cqw, 11px);
+    --summary-top: 5.714%;
+  }
+  .service-engineering {
+    --compact-width: 54.6037%;
+    --shape: polygon(3.75% 0, 100% 0, calc(100% - var(--tile-slant)) 100%, 0 100%, 0 17%);
+    --open-cut: polygon(2.05% 0, 100% 0, 100% 100%, 0 100%, 0 17%);
+    --summary-left: 29.4%; --summary-width: 58.66%;
+    --spec-left: 29.4%; --spec-top: 39%;
+    --note-left: 1.5625%; --note-width: 75.71%;
+    --art-width: 23.15%; --band-edge: 16%;
+  }
+  .service-finishing {
+    --compact-left: 45.3963%; --compact-width: 54.6037%;
+    --shape: polygon(var(--tile-slant) 0, 100% 0, 100% 100%, 0 100%);
+    --open-cut: polygon(2.05% 0, 100% 0, 100% 100%, 0 100%, 0 17%);
+    --summary-left: 12.78%; --summary-width: 55.8%;
+    --spec-left: 18.32%; --spec-width: 47%; --spec-top: 37%;
+    --note-left: 18.32%; --note-width: 75%;
+    --art-width: 18.33%; --band-edge: 93%;
+  }
+  .service-creative {
+    --row: 2;
+    --compact-width: 41.8111%;
+    --shape: polygon(0 0, 100% 0, calc(100% - var(--tile-slant)) 100%, 0 100%);
+    --summary-left: 34.09%; --summary-width: 52.56%;
+    --spec-left: 34.09%; --spec-top: 39%;
+    --note-left: 1.5625%; --note-width: 78.55%;
+    --art-width: 29.69%; --band-edge: 38%;
+  }
+  .service-modeling {
+    --row: 2;
+    --compact-left: 32.6023%; --compact-width: 67.3977%;
+    --shape: polygon(var(--tile-slant) 0, 100% 0, 100% 100%, 0 100%);
+    --summary-left: 15.06%; --summary-width: 49.86%; --summary-top: 7.14%;
+    --spec-left: 18.47%; --spec-top: 42%;
+    --note-left: 19.6%; --note-width: 70.45%;
+    --art-width: 21.45%; --band-edge: 87%;
+  }
+  .service-scanning {
+    --row: 3;
+    --shape: polygon(0 0, 100% 0, 100% 84%, 98% 100%, 0 100%);
+    --open-cut: var(--shape);
+    --summary-left: 33.66%; --summary-width: 49.3%;
+    --note-left: 1.705%; --note-width: 75.71%;
+    --art-width: 24.43%; --band-edge: 15%;
+  }
+  .service-modeling h3 button { justify-content: flex-end; text-align: right; }
+  .service-scanning h3 button { justify-content: flex-start; text-align: left; }
+  .service .service-details { padding: 0; clip-path: var(--open-cut); border-radius: 4px; }
+  .service .service-info { display: block; margin: 0; }
+  .service-info > p, .service .service-specs { position: absolute; }
+  .service-info > p:first-child {
+    left: var(--summary-left); top: var(--summary-top); width: var(--summary-width);
+    font: 400 var(--copy-size)/1.14 var(--body);
+  }
+  .service .service-note {
+    display: block; left: var(--note-left); bottom: 8%; width: var(--note-width);
+    font: 400 var(--note-size)/1.13 var(--body);
+  }
+  .service .service-specs {
+    left: var(--spec-left); top: var(--spec-top); width: var(--spec-width, 40%);
+    font: 400 var(--spec-size)/1.12 var(--body);
+    gap: clamp(9px, 4cqw, 38px);
+  }
+  .service-engineering .service-specs, .service-creative .service-specs {
+    display: grid; grid-template-columns: var(--materials-column) max-content; column-gap: 0;
+  }
+  .service-engineering { --materials-column: 26.14cqw; }
+  .service-creative { --materials-column: 15.91cqw; }
+  .service .service-specs span { font-size: 1em; margin-bottom: .05em; }
+  .service .service-art {
+    width: var(--art-width); height: 100%; top: 0;
+    object-fit: fill;
+  }
+  .service .service-art::after {
+    width: calc(100% + var(--tile-slant));
+    right: calc(100% - var(--band-edge));
+    left: auto;
+    transform: skewX(-30deg);
+  }
+  .service-scanning .service-art { left: auto; right: 0; }
+  .service-finishing .service-art::after, .service-modeling .service-art::after {
+    left: var(--band-edge); right: auto; transform: skewX(30deg);
+  }
+  .service-summary-wide { display: none; }
+  .service-summary-compact { display: inline; }
+}
+
+@media (max-width: 540px) {
+  #services { width: calc(100% - max(32px, var(--gutter) * 2)); }
+  .service-grid {
+    --tile-height: clamp(80px, calc(80px + (100cqw - 288px) * .11), 105px);
+    --tile-gap: clamp(8px, 2.778cqw, 11px);
+  }
+  .service {
+    --label-size: clamp(14px, 4.86cqw, 17px);
+    --label-top: clamp(4px, 1.389cqw, 6px);
+    --label-side: clamp(7px, 2.778cqw, 10px);
+    --copy-size: clamp(7px, 2.431cqw, 10.5px);
+    --spec-size: clamp(5.5px, 2cqw, 8.5px);
+    --note-size: clamp(5px, 1.736cqw, 7px);
+  }
+  .service-engineering {
+    --compact-width: 55.93%;
+    --shape: polygon(5.4% 0, 100% 0, calc(100% - var(--tile-slant)) 100%, 0 100%, 0 18.75%);
+    --open-cut: polygon(3.1% 0, 100% 0, 100% 100%, 0 100%, 0 18.75%);
+    --summary-left: 36.46%; --summary-width: 50%; --summary-top: 8.75%;
+    --spec-left: 36.46%; --spec-top: 43%; --spec-width: 46%;
+    --note-left: 2.78%; --note-width: 69.44%;
+    --art-width: 29.51%; --band-edge: 23%;
+  }
+  .service-finishing {
+    --compact-left: 44.07%; --compact-width: 55.93%;
+    --open-cut: polygon(3.1% 0, 100% 0, 100% 100%, 0 100%, 0 18.75%);
+    --summary-left: 19.79%; --summary-width: 39.58%; --summary-top: 7.5%;
+    --spec-left: 22.92%; --spec-top: 37.5%; --spec-width: 41%;
+    --note-left: 27.08%; --note-width: 69.44%;
+    --art-width: 25.69%; --band-edge: 91%;
+  }
+  .service-creative {
+    --compact-width: 38.37%;
+    --summary-left: 36.11%; --summary-width: 44.1%; --summary-top: 7.5%;
+    --spec-left: 37.15%; --spec-top: 38.75%; --spec-width: 42%;
+    --note-left: 2.43%; --note-width: 69.44%;
+    --art-width: 40.97%; --band-edge: 45%;
+  }
+  .service-modeling {
+    --compact-left: 27.538%; --compact-width: 72.462%;
+    --summary-left: 23.96%; --summary-width: 49.65%; --summary-top: 30%;
+    --spec-left: 27.43%; --spec-top: 51%; --spec-width: 58%;
+    --note-left: 25%; --note-width: 69.44%;
+    --art-width: 28.47%; --band-edge: 88%;
+  }
+  .service-scanning {
+    --shape: polygon(0 0, 100% 0, 100% 83%, 97.4% 100%, 0 100%);
+    --summary-left: 47.92%; --summary-width: 30.21%; --summary-top: 7.5%;
+    --note-left: 2.78%; --note-width: 68.75%;
+    --art-width: 34.38%; --band-edge: 10%;
+  }
+  .service-engineering { --materials-column: 24.65cqw; }
+  .service-creative { --materials-column: 18.06cqw; }
+  .service-finishing .service-art { height: 97.5%; top: auto; bottom: 0; }
 }
