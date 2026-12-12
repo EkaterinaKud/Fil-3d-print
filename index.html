@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="FIL — 3D-печать, моделирование и сканирование на заказ.">
   <title>FIL — 3D-печать на заказ</title>
-  <link rel="stylesheet" href="css/styles.css?v=cookie-banner">
+  <link rel="stylesheet" href="css/styles.css?v=contacts-menu">
   <link rel="icon" href="assets/logo-footer.svg" type="image/svg+xml">
-  <script src="js/script.js?v=cookie-banner" defer></script>
+  <script src="js/script.js?v=contacts-menu" defer></script>
 </head>
 <body id="top">
   <!-- Контуры иконок для кнопок. Цвет задаётся через currentColor. -->
@@ -82,7 +82,15 @@
     <div class="wrap header-inner">
       <a class="brand" href="#top" aria-label="FIL — в начало"><img class="brand-light" src="assets/logo-footer.svg" alt="FIL" width="134" height="56"><img class="brand-dark" src="assets/logo-footer-dark.svg" alt="FIL" width="104" height="43"></a>
       <nav class="desktop-nav" aria-label="Основная навигация">
-        <a href="#services">Услуги</a><a href="#works">Работы</a><a href="#contact">Контакты</a><a href="#about">Обо мне</a>
+        <a href="#services">Услуги</a>
+        <a href="#works">Работы</a>
+        <details class="contacts-menu" data-contacts-menu>
+          <summary class="contacts-toggle">Контакты<span class="contacts-arrow" aria-hidden="true"></span></summary>
+          <div class="contacts-links">
+            <a href="#contact">Связаться со мной</a>
+            <a href="#about">Обо мне</a>
+          </div>
+        </details>
         <a class="cut button" href="#contact">Обсудить задачу</a>
       </nav>
       <button class="icon theme-button" type="button" data-theme-toggle aria-label="Включить тёмную тему" aria-pressed="false"><span aria-hidden="true"><svg class="glyph glyph-moon" focusable="false"><use href="#icon-moon"></use></svg><svg class="glyph glyph-sun" focusable="false"><use href="#icon-sun"></use></svg></span></button>
@@ -92,8 +100,13 @@
       <nav aria-label="Основная навигация">
         <a href="#services">Услуги</a>
         <a href="#works">Мои работы</a>
-        <a href="#about">Обо мне</a>
-        <a href="#contact">Контакты</a>
+        <details class="contacts-menu" data-contacts-menu>
+          <summary class="contacts-toggle">Контакты<span class="contacts-arrow" aria-hidden="true"></span></summary>
+          <div class="contacts-links">
+            <a href="#contact">Связаться со мной</a>
+            <a href="#about">Обо мне</a>
+          </div>
+        </details>
         <a class="menu-contact" href="#contact">Обсудить задачу</a>
       </nav>
       <div class="menu-socials">

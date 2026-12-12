@@ -236,6 +236,38 @@ a[aria-disabled="true"] { color: inherit; cursor: default; }
   font-size: clamp(16px, 1.65vw, 24px);
 }
 .desktop-nav .button { font: inherit; }
+.contacts-menu { position: relative; }
+.contacts-toggle {
+  display: flex;
+  align-items: center;
+  gap: .55em;
+  list-style: none;
+  cursor: pointer;
+}
+.contacts-toggle::-webkit-details-marker { display: none; }
+.contacts-arrow {
+  width: .44em;
+  height: .44em;
+  flex: none;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-.1em) rotate(45deg);
+}
+.contacts-menu[open] .contacts-arrow { transform: translateY(.1em) rotate(225deg); }
+.contacts-links { display: grid; gap: 4px; background: var(--surface); border-radius: 6px; padding: 6px; }
+.contacts-links a { display: block; padding: .5em .7em; border-radius: 4px; }
+.contacts-links a:is(:hover, :focus-visible) { background: var(--surface-hover); color: var(--ink); }
+.contacts-links a:active { background: var(--surface-active); }
+.desktop-nav .contacts-links {
+  position: absolute;
+  top: calc(100% + .55em);
+  right: 0;
+  min-width: max-content;
+  box-shadow: 0 4px 14px var(--backdrop);
+  font-size: .82em;
+}
+.desktop-nav .contacts-toggle:is(:hover, :focus-visible) { color: var(--link-hover); }
+.desktop-nav .contacts-toggle:active { color: var(--link-active); }
 .menu-button { display: none; }
 [data-theme="light"] .brand-dark, [data-theme="dark"] .brand-light { display: none; }
 .theme-button span, .menu-button span { display: block; width: 40px; height: 40px; }
@@ -254,7 +286,7 @@ a[aria-disabled="true"] { color: inherit; cursor: default; }
   clip-path: polygon(18px 0, 100% 0, 100% calc(100% - 24px), calc(100% - 16px) 100%, 0 100%, 0 29px);
 }
 .mobile-menu nav { display: grid; gap: 10px; font: 500 clamp(20px, 3.4vw, 26px)/1.15 var(--title); }
-.mobile-menu nav a {
+.mobile-menu nav > a, .mobile-menu .contacts-toggle {
   display: flex;
   align-items: center;
   width: 100%;
@@ -265,9 +297,11 @@ a[aria-disabled="true"] { color: inherit; cursor: default; }
   background: var(--accent);
   color: var(--on-accent);
 }
-.mobile-menu nav a:is(:hover, :focus-visible) { background: var(--accent-hover); }
-.mobile-menu nav a:active { background: var(--accent-active); }
-.mobile-menu nav a:focus-visible { text-decoration: underline; }
+.mobile-menu nav > a:is(:hover, :focus-visible), .mobile-menu .contacts-toggle:is(:hover, :focus-visible) { background: var(--accent-hover); }
+.mobile-menu nav > a:active, .mobile-menu .contacts-toggle:active { background: var(--accent-active); }
+.mobile-menu nav a:focus-visible, .mobile-menu .contacts-toggle:focus-visible { text-decoration: underline; }
+.mobile-menu .contacts-toggle { justify-content: space-between; }
+.mobile-menu .contacts-links { margin: 4px 14px 0; font-size: .86em; }
 .menu-socials {
   display: flex;
   justify-content: space-around;

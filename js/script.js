@@ -79,10 +79,12 @@ function initHeader() {
 function initMobileMenu() {
   const button = document.querySelector('[data-menu-toggle]');
   const menu = document.getElementById('mobile-menu');
+  const contacts = menu.querySelector('[data-contacts-menu]');
   const desktop = window.matchMedia('(min-width: 1024px)');
 
   function setMenuOpen(isOpen) {
     menu.hidden = !isOpen;
+    if (!isOpen) contacts.open = false;
     button.setAttribute('aria-expanded', String(isOpen));
     button.setAttribute('aria-label', isOpen ? 'Закрыть меню' : 'Открыть меню');
   }
@@ -101,7 +103,7 @@ function initMobileMenu() {
   });
 
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && !menu.hidden) {
+    if (event.key === 'Escape' && !event.defaultPrevented && !menu.hidden) {
       setMenuOpen(false);
       button.focus();
     }
@@ -117,6 +119,42 @@ function initMobileMenu() {
     if (desktop.matches) {
       setMenuOpen(false);
     }
+  });
+}
+
+// Закрываем список контактов при выборе ссылки, клике снаружи или нажатии Esc.
+function initContactMenus() {
+  const menus = document.querySelectorAll('[data-contacts-menu]');
+  const desktopMenu = document.querySelector('.desktop-nav [data-contacts-menu]');
+
+  desktopMenu.querySelectorAll('a[href]').forEach((link) => {
+    link.addEventListener('click', () => {
+      desktopMenu.open = false;
+      const section = document.querySelector(link.hash);
+      section.setAttribute('tabindex', '-1');
+      section.focus({ preventScroll: true });
+    });
+  });
+
+  menus.forEach((menu) => {
+    const toggle = menu.querySelector('summary');
+    menu.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && menu.open) {
+        event.preventDefault();
+        menu.open = false;
+        toggle.focus();
+      }
+    });
+  });
+
+  document.addEventListener('click', (event) => {
+    menus.forEach((menu) => {
+      if (menu.open && !menu.contains(event.target)) menu.open = false;
+    });
+  });
+
+  window.matchMedia('(min-width: 1024px)').addEventListener('change', () => {
+    desktopMenu.open = false;
   });
 }
 
@@ -695,6 +733,7 @@ reportComponents();
 initTheme();
 initHeader();
 initMobileMenu();
+initContactMenus();
 initDialogs();
 initAccordion();
 initServices();
