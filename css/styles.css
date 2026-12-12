@@ -615,7 +615,7 @@ a[aria-disabled="true"] { color: inherit; cursor: default; }
   font: 500 clamp(11px, 2.63cqw, 35px)/1.12 var(--title);
 }
 .social img { flex: 0 0 auto; width: 15%; height: auto; max-height: 63px; object-fit: contain; }
-[data-theme="dark"] .social-telegram img { content: url('../assets/telegram-dark.png'); }
+[data-theme="dark"] .social-telegram img { content: url('../assets/telegram-dark.svg'); }
 .footer-contact { grid-column: 3; grid-row: 1; }
 .contact-form :focus-visible { outline: 0; }
 .contact-form .field-shape:focus-within { background: #fff; }
@@ -735,6 +735,11 @@ a[aria-disabled="true"] { color: inherit; cursor: default; }
 
 @media (min-width: 1024px) {
   .service-wide-break { display: initial; }
+  .service-engineering .service-details {
+    /* Match the closed tile's 8% cut across two columns and half the slant. */
+    --engineering-cut: calc((100% - 2 * var(--tile-gap)) / 3 * .08 + var(--tile-slant) * .04);
+    clip-path: polygon(var(--engineering-cut) 0, 100% 0, 100% 100%, 0 100%, 0 30%);
+  }
   .service-creative .service-details { --detail-text-start: 38.45%; --detail-text-end: 15%; }
   .service-modeling .service-details { clip-path: polygon(0 0, 100% 0, 100% 68%, 96.2% 100%, 0 100%); }
   .service-engineering .service-art { --service-band-edge: 19%; }
