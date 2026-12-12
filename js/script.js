@@ -20,7 +20,7 @@ function savePreference(key, value) {
   try {
     localStorage.setItem(key, value);
   } catch {
-    // Тема и уведомление продолжат работать до перезагрузки страницы.
+    // Выбранная тема действует до перезагрузки страницы.
   }
 }
 
@@ -639,20 +639,16 @@ function initTicker() {
   fillTicker();
 }
 
-// Запоминаем закрытие уведомления в хранилище браузера.
+// Показываем уведомление при каждой загрузке страницы.
 function initCookies() {
   const notice = document.querySelector('[data-component="cookie"]');
   const buttons = notice.querySelectorAll('[data-cookie-close]');
-  const preference = 'fil-cookie-notice-dismissed';
 
-  if (readPreference(preference) !== 'yes') {
-    notice.hidden = false;
-  }
+  notice.hidden = false;
 
   buttons.forEach((button) => {
     button.addEventListener('click', () => {
       notice.hidden = true;
-      savePreference(preference, 'yes');
     });
   });
 }
