@@ -77,6 +77,7 @@
     </defs>
   </svg>
   <a class="skip" href="#main">К содержанию</a>
+  <!-- Шапка, навигация и переключатель темы -->
   <header class="site-header" data-component="menu">
     <div class="wrap header-inner">
       <a class="brand" href="#top" aria-label="FIL — в начало"><img class="brand-light" src="assets/logo-footer.svg" alt="FIL" width="134" height="56"><img class="brand-dark" src="assets/logo-footer-dark.svg" alt="FIL" width="104" height="43"></a>
@@ -102,6 +103,7 @@
     </div>
   </header>
   <main id="main">
+    <!-- Первый экран и бегущая строка -->
     <section class="hero wrap" aria-labelledby="hero-title">
       <h1 id="hero-title"><span class="hero-mark">3D</span> <span class="hero-title">печать<br> на заказ</span></h1>
       <p class="hero-copy hero-copy-wide">Помогаю моделировать и создавать изделия для творчества, работы и повседневных задач. Работаю с готовыми моделями и разрабатываю новые по вашим образцам. Выполняю 3D-сканирование, печать и постобработку.</p>
@@ -113,6 +115,7 @@
         <div class="ticker-group"><span>Без готовой модели　 /　 Под ваши размеры　 /　 По вашему образцу　 /　 Полный цикл　 /　 Прямое общение　 /　 </span></div>
       </div>
     </div>
+    <!-- Слайдер предложений -->
     <section class="showcase" aria-label="Что можно заказать" aria-roledescription="слайдер" data-component="slider">
       <div class="slide-stack">
         <a class="slide slide-gift is-active" data-slide href="#contact">
@@ -135,6 +138,7 @@
       </div>
       <div class="slide-dots" aria-label="Выбор слайда"><button type="button" class="is-active" data-slide-to="0" aria-label="Первый слайд" aria-current="true"></button><button type="button" data-slide-to="1" aria-label="Второй слайд"></button></div>
     </section>
+    <!-- Услуги с раскрывающимися карточками -->
     <section class="section wrap" id="services" aria-labelledby="services-title">
       <h2 id="services-title">Что я предлагаю</h2>
       <div class="service-grid" data-component="services">
@@ -145,6 +149,7 @@
         <article class="service service-scanning"><h3><button type="button" data-service aria-controls="scanning" aria-expanded="false"><span>3D-<br class="service-wide-break">сканирование</span></button></h3><div id="scanning" class="service-details" hidden><div class="service-info"><p><span class="service-summary-wide">Планирую добавить оцифровку физических объектов, чтобы получать цифровую модель их поверхности для дальнейшего моделирования и подготовки к печати.</span><span class="service-summary-compact">Планирую добавить оцифровку физических объектов, чтобы получать цифровую модель их поверхности.</span></p><p class="service-note">После сканирования модель требует доработки: устранения дефектов, корректировки геометрии. Возможность сканирования зависит от размера, формы и поверхности предмета. Оборудование и точность укажу после запуска услуги.</p></div><picture class="service-art"><source media="(min-width: 1024px)" srcset="assets/service-scanning-wide.png"><source media="(max-width: 540px)" srcset="assets/service-scanning-compact.png"><img src="assets/service-scanning.png" alt=""></picture></div></article>
       </div>
     </section>
+    <!-- Карусель работ -->
     <section class="section" id="works" aria-labelledby="works-title">
       <h2 id="works-title">Мои работы</h2>
       <div class="carousel work-carousel" data-component="carousel" aria-label="Примеры работ" tabindex="0">
@@ -153,6 +158,7 @@
         <button type="button" class="work-card" data-open="work-dialog" aria-label="Открыть работу 3"></button>
       </div>
     </section>
+    <!-- Об авторе -->
     <section class="section wrap" id="about" aria-labelledby="about-title">
       <h2 id="about-title">Обо мне</h2>
       <div class="about-grid">
@@ -178,6 +184,7 @@
         <p class="about-process-compact">Тестовая печать для проверки соединений входит в моделирование. Удаляю поддержки, зачищаю, шлифую и склеиваю детали. Ограничения по размеру, нагрузке и материалу обсуждаем заранее.</p>
       </div>
     </section>
+    <!-- Карусель отзывов -->
     <section class="section reviews" id="reviews" aria-labelledby="reviews-title">
       <h2 id="reviews-title">Отзывы</h2>
       <div class="carousel review-carousel" data-component="carousel" aria-label="Отзывы клиентов" tabindex="0">
@@ -204,6 +211,7 @@
         </article>
       </div>
     </section>
+    <!-- Форма заявки и контакты -->
     <section class="section wrap" id="contact" aria-labelledby="contact-title">
       <h2 id="contact-title">Обсудим вашу задачу?</h2>
       <div class="contact-grid">
@@ -225,6 +233,7 @@
         </aside>
       </div>
     </section>
+    <!-- Частые вопросы с раскрывающимися ответами -->
     <section class="section wrap" id="faq" aria-labelledby="faq-title">
       <h2 id="faq-title">Часто задаваемые вопросы</h2>
       <div class="faq" data-component="accordion">
@@ -235,6 +244,7 @@
       </div>
     </section>
   </main>
+  <!-- Подвал с навигацией и контактами -->
   <footer class="wrap footer">
     <nav aria-label="Навигация в подвале"><strong>Навигация</strong><a href="#services">Услуги</a><a href="#works">Мои работы</a><a href="#about">Обо мне</a><a href="#faq">Частые вопросы</a></nav>
     <a class="brand footer-brand" href="#top" aria-label="FIL — в начало"><img class="brand-light" src="assets/logo-footer.svg" alt="FIL" width="1012" height="420"><img class="brand-dark" src="assets/logo-footer-dark.svg" alt="FIL" width="856" height="355"></a>
@@ -247,6 +257,7 @@
     <p class="footer-bottom"><strong>© 2026 FIL</strong> | <button class="placeholder-link" type="button" aria-disabled="true">Политика конфиденциальности</button> | <a href="#top">Наверх</a></p>
     <p class="visually-hidden" data-diagnostics>Проверка подключения JavaScript.</p>
   </footer>
+  <!-- Диалоговые окна работы и полного отзыва -->
   <dialog class="detail-dialog" id="work-dialog" aria-labelledby="work-dialog-title" data-component="dialog">
     <button class="icon close" type="button" data-dialog-close aria-label="Закрыть работу"><span aria-hidden="true"><svg class="glyph glyph-close" focusable="false"><use href="#icon-close"></use></svg></span></button>
     <div class="work-detail">
@@ -266,6 +277,7 @@
       <p class="review-type" data-dialog-review-type></p><p data-dialog-review-text></p><p class="review-date" data-dialog-review-date></p>
     </div>
   </dialog>
+  <!-- Учебное уведомление о файлах cookie -->
   <aside class="cookie" data-component="cookie" aria-label="Уведомление о файлах cookie" hidden>
     <p>Мы используем файлы cookie для корректной работы сайта и сохранения выбранных вами настроек. Это помогает сделать просмотр страниц удобнее. Подробнее об использовании файлов cookie можно узнать в Политике конфиденциальности.</p>
     <button class="cookie-close" type="button" data-cookie-close aria-label="Закрыть уведомление о файлах cookie">
