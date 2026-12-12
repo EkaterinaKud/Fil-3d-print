@@ -1,3 +1,30 @@
+// Проверка подключения JavaScript для практической №3.
+function reportComponents() {
+  const components = document.querySelectorAll('[data-component]');
+  const diagnostics = document.querySelector('[data-diagnostics]');
+
+  console.log('FIL: найдено компонентов:', components.length);
+  diagnostics.textContent = `JavaScript подключён. Компонентов: ${components.length}.`;
+}
+
+// Некоторые браузеры ограничивают localStorage при открытии файла напрямую.
+function readPreference(key) {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+function savePreference(key, value) {
+  try {
+    localStorage.setItem(key, value);
+  } catch {
+    // Тема и уведомление продолжат работать до перезагрузки страницы.
+  }
+}
+
+// Применяем сохранённую тему и обновляем состояние кнопки.
 function initTheme() {
   const page = document.documentElement;
   const button = document.querySelector('[data-theme-toggle]');
@@ -14,7 +41,7 @@ function initTheme() {
     }
   }
 
-  if (localStorage.getItem('fil-theme') === 'dark') {
+  if (readPreference('fil-theme') === 'dark') {
     setTheme('dark');
   }
 
@@ -26,10 +53,11 @@ function initTheme() {
     }
 
     setTheme(nextTheme);
-    localStorage.setItem('fil-theme', nextTheme);
+    savePreference('fil-theme', nextTheme);
   });
 }
 
+// Скрываем шапку при прокрутке вниз и возвращаем при прокрутке вверх.
 function initHeader() {
   const header = document.querySelector('.site-header');
   let previousScroll = Math.max(0, window.scrollY);
@@ -47,6 +75,7 @@ function initHeader() {
   }, { passive: true });
 }
 
+// Управляем мобильным меню и возвращаем фокус при закрытии клавишей Esc.
 function initMobileMenu() {
   const button = document.querySelector('[data-menu-toggle]');
   const menu = document.getElementById('mobile-menu');
@@ -91,6 +120,7 @@ function initMobileMenu() {
   });
 }
 
+// Открываем окно работы или отзыва и восстанавливаем фокус после закрытия.
 function initDialogs() {
   const dialogs = document.querySelectorAll('dialog');
   let opener = null;
@@ -161,6 +191,7 @@ function initDialogs() {
 
 }
 
+// Раскрываем один ответ FAQ за раз и обновляем aria-expanded.
 function initAccordion() {
   const buttons = document.querySelectorAll('[data-accordion]');
 
@@ -186,6 +217,7 @@ function initAccordion() {
   });
 }
 
+// Раскрываем плитку услуг по наведению мыши или по явному нажатию.
 function initServices() {
   const grid = document.querySelector('[data-component="services"]');
   const buttons = grid.querySelectorAll('[data-service]');
@@ -252,6 +284,7 @@ function initServices() {
   });
 }
 
+// Перелистываем баннеры стрелками, точками, клавиатурой и свайпом.
 function initSlider() {
   const slider = document.querySelector('[data-component="slider"]');
   const slides = slider.querySelectorAll('[data-slide]');
@@ -386,6 +419,7 @@ function initSlider() {
   }, { passive: false });
 }
 
+// Прокручиваем работы и отзывы по кругу, с паузой при взаимодействии.
 function initCarousels() {
   const carousels = document.querySelectorAll('[data-component="carousel"]');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -399,6 +433,7 @@ function initCarousels() {
     let resumeAt = 0;
     let dragging = false;
 
+    // Копии продолжают визуальную ленту. Фокус получает исходная карточка.
     function makeCopy(card, index) {
       const copy = card.cloneNode(true);
       const copyButton = copy.matches('button') ? copy : copy.querySelector('button');
@@ -519,6 +554,7 @@ function initCarousels() {
   });
 }
 
+// Повторяем фразы, пока обе половины бегущей строки не заполнят экран.
 function initTicker() {
   const ticker = document.querySelector('.ticker');
   const track = ticker.querySelector('.ticker-track');
@@ -565,20 +601,22 @@ function initTicker() {
   fillTicker();
 }
 
+// Запоминаем закрытие уведомления в хранилище браузера.
 function initCookies() {
   const notice = document.querySelector('[data-component="cookie"]');
   const button = notice.querySelector('[data-cookie-close]');
 
-  if (localStorage.getItem('fil-cookie-dismissed') !== 'yes') {
+  if (readPreference('fil-cookie-dismissed') !== 'yes') {
     notice.hidden = false;
   }
 
   button.addEventListener('click', () => {
     notice.hidden = true;
-    localStorage.setItem('fil-cookie-dismissed', 'yes');
+    savePreference('fil-cookie-dismissed', 'yes');
   });
 }
 
+// Проверяем поля и согласие, затем показываем ошибки или результат.
 function initForm() {
   const form = document.querySelector('.contact-form');
   const nameInput = form.querySelector('#name');
@@ -649,6 +687,8 @@ function initForm() {
   });
 }
 
+// Запуск компонентов после загрузки разметки (defer в index.html).
+reportComponents();
 initTheme();
 initHeader();
 initMobileMenu();
