@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="FIL — 3D-печать, моделирование и сканирование на заказ.">
   <title>FIL — 3D-печать на заказ</title>
-  <link rel="stylesheet" href="css/styles.css?v=local-icons">
+  <link rel="stylesheet" href="css/styles.css?v=cookie-banner">
   <link rel="icon" href="assets/logo-footer.svg" type="image/svg+xml">
-  <script src="js/site.js?v=local-icons" defer></script>
+  <script src="js/site.js?v=cookie-banner" defer></script>
 </head>
 <body id="top">
   <!-- Контуры иконок для кнопок. Цвет задаётся через currentColor. -->
@@ -266,6 +266,12 @@
       <p class="review-type" data-dialog-review-type></p><p data-dialog-review-text></p><p class="review-date" data-dialog-review-date></p>
     </div>
   </dialog>
-  <aside class="cookie" data-component="cookie" aria-label="Уведомление о cookies" hidden><p>Сайт сохраняет выбранную тему и закрытие этого уведомления в вашем браузере.</p><button type="button" class="cut button" data-cookie-close>Понятно</button></aside>
+  <aside class="cookie" data-component="cookie" aria-label="Уведомление о файлах cookie" hidden>
+    <p>Мы используем файлы cookie для корректной работы сайта и сохранения выбранных вами настроек. Это помогает сделать просмотр страниц удобнее. Подробнее об использовании файлов cookie можно узнать в Политике конфиденциальности.</p>
+    <button class="cookie-close" type="button" data-cookie-close aria-label="Закрыть уведомление о файлах cookie">
+      <svg class="glyph glyph-close" aria-hidden="true" focusable="false"><use href="#icon-close"></use></svg>
+    </button>
+    <button class="cookie-acknowledge button cut" type="button" data-cookie-close>Понятно</button>
+  </aside>
 </body>
 </html>

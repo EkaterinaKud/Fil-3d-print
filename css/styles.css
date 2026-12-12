@@ -979,21 +979,47 @@ dialog::backdrop { background: var(--backdrop); }
 .footer .footer-brand { grid-column: 2; }
 .footer-bottom .placeholder-link:is(:hover, :focus-visible) { text-decoration: underline; }
 
-/* Уведомление */
+/* Уведомление о файлах cookie */
 .cookie {
   position: fixed;
   z-index: 6;
   right: var(--gutter);
-  bottom: 14px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 12px;
-  max-width: min(540px, calc(100% - var(--gutter) * 2));
-  border-radius: 8px;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  isolation: isolate;
+  display: grid;
+  grid-template: "copy close" 1fr "copy acknowledge" auto / minmax(0, 1fr) clamp(135px, 16vw, 225px);
+  width: min(900px, calc(100% - var(--gutter) * 2));
+  min-height: clamp(150px, 15vw, 205px);
+  padding: 16px 16px 16px clamp(22px, 3vw, 34px);
+  filter: drop-shadow(0 4px 10px #4333cd1f);
+  font: 400 clamp(16px, 2.2vw, 24px)/1.17 var(--body);
+}
+.cookie::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: 5px;
+  clip-path: polygon(23px 0, 100% 0, 100% calc(100% - 40px), calc(100% - 23px) 100%, 0 100%, 0 40px);
   background: var(--surface);
-  box-shadow: 0 5px 25px #20212433;
-  font-size: 14px;
+  content: '';
+}
+.cookie p { grid-area: copy; align-self: center; }
+.cookie-close {
+  grid-area: close;
+  justify-self: end;
+  width: clamp(28px, 4vw, 48px);
+  aspect-ratio: 1;
+  align-self: start;
+}
+.cookie-close:is(:hover, :focus-visible) { color: var(--link-hover); }
+.cookie-close:active { color: var(--link-active); }
+.cookie-acknowledge {
+  grid-area: acknowledge;
+  min-height: clamp(46px, 5vw, 70px);
+  padding: .2em .5em;
+  font-size: clamp(18px, 3vw, 36px);
+  border-radius: 3px;
+  clip-path: polygon(18% 0, 100% 0, 82% 100%, 0 100%);
 }
 
 /* Иконки кнопок */
@@ -1411,7 +1437,16 @@ dialog::backdrop { background: var(--backdrop); }
   .faq-item h3 button { font-size: clamp(12px, 4.1vw, 19px); min-height: 42px; }
   .faq-item p { font-size: 12px; }
   .footer { padding-top: 52px; }
-  .cookie { font-size: 12px; }
+  .cookie {
+    grid-template: "copy close" auto "acknowledge acknowledge" auto / 1fr 30px;
+    gap: 10px;
+    padding: 15px 14px 14px 17px;
+    font-size: clamp(13px, 3.2vw, 16px);
+  }
+  .cookie::before {
+    clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 21px), calc(100% - 12px) 100%, 0 100%, 0 21px);
+  }
+  .cookie-acknowledge { justify-self: end; width: 137px; min-height: 39px; }
   .theme-button span, .menu-button span { width: 24px; height: 24px; }
   .work-detail { grid-template-columns: 1fr; }
   .work-preview { min-height: min(32vh, 300px); }

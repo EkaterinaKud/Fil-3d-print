@@ -604,15 +604,18 @@ function initTicker() {
 // Запоминаем закрытие уведомления в хранилище браузера.
 function initCookies() {
   const notice = document.querySelector('[data-component="cookie"]');
-  const button = notice.querySelector('[data-cookie-close]');
+  const buttons = notice.querySelectorAll('[data-cookie-close]');
+  const preference = 'fil-cookie-notice-dismissed';
 
-  if (readPreference('fil-cookie-dismissed') !== 'yes') {
+  if (readPreference(preference) !== 'yes') {
     notice.hidden = false;
   }
 
-  button.addEventListener('click', () => {
-    notice.hidden = true;
-    savePreference('fil-cookie-dismissed', 'yes');
+  buttons.forEach((button) => {
+    button.addEventListener('click', () => {
+      notice.hidden = true;
+      savePreference(preference, 'yes');
+    });
   });
 }
 
